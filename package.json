@@ -1,0 +1,47 @@
+{
+  "name": "gsc-axi",
+  "version": "0.1.0",
+  "description": "AXI-compliant Google Search Console CLI - token-efficient TOON output, contextual suggestions, idempotent mutations",
+  "keywords": [
+    "axi",
+    "agent",
+    "cli",
+    "toon",
+    "google-search-console",
+    "seo"
+  ],
+  "license": "MIT",
+  "author": "sahebsoft",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sahebsoft/gsc-axi.git"
+  },
+  "type": "module",
+  "bin": {
+    "gsc-axi": "./dist/bin/gsc-axi.js",
+    "gsc": "./dist/bin/gsc-axi.js"
+  },
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:skill": "tsx scripts/build-skill.ts",
+    "check:skill": "tsx scripts/build-skill.ts --check",
+    "dev": "tsx bin/gsc-axi.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@toon-format/toon": "^2.1.0",
+    "axi-sdk-js": "^0.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
